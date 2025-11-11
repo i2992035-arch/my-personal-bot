@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Chatbot</title>
+  <link rel="stylesheet" href="output.css">
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-100">
+
+  <div class="w-80 bg-white rounded-xl shadow-lg flex flex-col">
+    <div class="bg-blue-600 rounded-t-xl p-3 flex items-center justify-center">
+      <span class="text-white font-semibold text-lg">Simple Chatbot</span>
+    </div>
+
+    <div class="p-4 space-y-3 h-80 overflow-y-auto" id="chatBody"></div>
+
+    <div class="border-t p-3 flex gap-2">
+      <input type="text" placeholder="Type a message..." id="userInput"
+        class="flex-1 px-3 py-2 rounded-md border focus:outline-none focus:border-blue-500"/>
+      <button onclick="sendMessage()" 
+        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function botReply(message) {
+      message = message.toLowerCase();
+
+      if (message.includes("hello") || message.includes("hi")) {
+        return "Hello! How can I help you?";
+      }
+      if (message.includes("how are you")) {
+        return "I'm great! Thanks for asking 😊";
+      }
+      if (message.includes("name")) {
+        return "I'm a simple chatbot made with HTML, CSS, and JS!";
+      }
+      if (message.includes("bye")) {
+        return "Goodbye! Have a nice day 👋";
+      }
+      return "Sorry, I didn't understand that 😅";
+    }
+
+    function sendMessage() {
+      let input = document.getElementById("userInput");
+      let text = input.value.trim();
+      if (!text) return;
+
+      let chatBody = document.getElementById("chatBody");
+      chatBody.innerHTML += `<div class="text-right"><div class="inline-block bg-blue-100 p-2 rounded-md mb-2">${text}</div></div>`;
+
+      let reply = botReply(text);
+
+      setTimeout(() => {
+        chatBody.innerHTML += `<div class="text-left"><div class="inline-block bg-gray-100 p-2 rounded-md mb-2">${reply}</div></div>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 400);
+
+      input.value = "";
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    document.getElementById("userInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
